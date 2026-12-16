@@ -124,6 +124,23 @@ audio{height:34px;max-width:100%}
 .sico{width:68px;height:68px;margin:-58px auto 0;border-radius:50%;display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,var(--no),var(--ac2));animation:r2 1.6s infinite}
 .gs{font-size:24px;font-weight:700;color:var(--ac);padding:10px;background:#0004;border-radius:16px;word-break:break-word}
 .hs.big{justify-content:center;font-size:32px;gap:8px}.hs .last{animation:lpl 1s infinite}
+.bar{display:grid;gap:8px;padding:8px 12px 12px}
+.bt{display:flex;gap:6px;align-items:center}
+.rc{display:flex;gap:5px;align-items:center;padding:5px 12px;border-radius:14px;background:#ffb93820;border:1px solid #ffb93855;color:var(--ac);font-size:13px}.rc b{letter-spacing:2px;direction:ltr}
+.qc{font-size:12.5px;color:var(--mu);background:#ffffff0d;border-radius:14px;padding:5px 10px}
+.ib{width:36px;height:36px;padding:0;border-radius:12px;display:grid;place-items:center;font-size:16px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:stretch}
+.vt{align-self:center;display:grid;justify-items:center;gap:2px;line-height:1;padding:6px 9px;border-radius:14px;background:#0006;border:1px solid #ffffff12}
+.vt small{font-size:9px;color:var(--mu)}.vt b{font-size:19px;color:var(--ac);white-space:nowrap;direction:ltr}
+.pl{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;padding:7px 8px;border-radius:16px;background:var(--p2);border:1.5px solid #ffffff14;min-width:0;transition:.3s}
+.pl.me{background:linear-gradient(135deg,#2e2f78,#232a54)}
+.pl.act{border-color:var(--ok);box-shadow:0 0 18px #3ddc9744;animation:pu 2s infinite}
+.pl.wait{grid-template-columns:1fr;justify-items:center;text-align:center;border-style:dashed;cursor:pointer;color:var(--mu);font-size:13px;line-height:1.4}
+.pl .mys{width:40px;font-size:18px;position:relative;border-width:1.5px}
+.lkb{position:absolute;bottom:1px;inset-inline-end:2px;font-size:10px;font-style:normal;background:#000a;border-radius:8px;padding:0 3px}
+.pi{min-width:0;display:grid;gap:1px}.pi b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pi b em{font-style:normal;font-size:10px;margin-inline-start:5px;padding:1px 6px;border-radius:8px;background:var(--ac);color:#2a1700}
+.pi small{font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(prefers-reduced-motion:reduce){.dr{stroke-dashoffset:0!important}}
 </style>
@@ -322,9 +339,20 @@ function draw(){
   const o=room.order.length>1?op():null,m=getM(),st=room.st;
   if(st==='lobby'&&!me().h&&L['m'+code])L.removeItem('m'+code);
   if(st!=='end')revSent=0;
-  $('#bar').replaceChildren(h('div',{class:'mys'+(lkF?' lk':'')},me().h&&m?h('img',{src:m.img}):'؟'),
-    h('div',{style:'flex:1'},h('b',{},'غرفة '+code),h('div',{class:'mu'},me().n+' '+(me().s||0)+' : '+(o?(o.s||0)+' '+o.n:'0 …')),h('div',{class:'hl'},hearts(uid),o?' · ':null,o?hearts(oid()):null),h('div',{class:'mu'},'عدد الأسئلة '+(room.qn||0)+(me().h&&m&&m.nm?' · 🔒 '+m.nm:''))),
-    h('button',{onclick:e=>{mut=!mut;L.mute=mut?'1':'0';e.currentTarget.textContent=mut?'🔇':'🔊';mut||S.pop()},title:'الصوت'},mut?'🔇':'🔊'),h('button',{onclick:invite,title:'دعوة'},'📨'),h('button',{class:'out',onclick:leave,title:'الخروج من الغرفة'},'🚪 خروج'));
+  const act2=room.wait?room.order.find(x=>x!==room.by):room.turn,
+    card=(u,mine)=>{const p=room.p[u];return h('div',{class:'pl'+(mine?' me':'')+(st==='play'&&act2===u?' act':'')},
+      h('div',{class:'mys'+(mine&&lkF?' lk':'')},mine&&p.h&&m?h('img',{src:m.img}):'؟',p.h?h('i',{class:'lkb'},'🔒'):null),
+      h('div',{class:'pi'},h('b',{},p.n,mine?h('em',{},'أنت'):null),hearts(u),
+        h('small',{},mine?(p.h&&m&&m.nm?'🎭 '+m.nm:'لم تثبّت بعد'):(p.h?'🔒 ثبّت شخصيته':'⏳ لم يثبّت بعد'))))};
+  $('#bar').replaceChildren(
+    h('div',{class:'bt'},
+      h('button',{class:'rc',title:'نسخ رمز الغرفة',onclick:()=>{try{navigator.clipboard.writeText(code)}catch{}toast('تم نسخ رمز الغرفة '+code)}},'🔑',h('b',{},code)),
+      h('span',{class:'qc'},'❓ '+(room.qn||0)+' سؤال'),h('span',{style:'flex:1'}),
+      h('button',{class:'ib',onclick:e=>{mut=!mut;L.mute=mut?'1':'0';e.currentTarget.textContent=mut?'🔇':'🔊';mut||S.pop()},title:'الصوت'},mut?'🔇':'🔊'),
+      h('button',{class:'ib',onclick:invite,title:'دعوة'},'📨'),
+      h('button',{class:'ib out',onclick:leave,title:'الخروج من الغرفة'},'🚪')),
+    h('div',{class:'vs'},card(uid,1),h('div',{class:'vt'},h('small',{},'النتيجة'),h('b',{},(me().s||0)+' : '+(o?o.s||0:0))),
+      o?card(oid(),0):h('div',{class:'pl wait',onclick:invite},'⏳ بانتظار صديقك…',h('small',{},'اضغط لإرسال الدعوة'))));
   pan();
   const can=st==='play'&&room.turn===uid&&!room.wait;
   $('#tq').disabled=$('#tg').disabled=!can;!can&&md!=='c'&&setMd('c',1);
