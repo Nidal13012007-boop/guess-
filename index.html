@@ -141,6 +141,48 @@ audio{height:34px;max-width:100%}
 .pi{min-width:0;display:grid;gap:1px}.pi b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pi b em{font-style:normal;font-size:10px;margin-inline-start:5px;padding:1px 6px;border-radius:8px;background:var(--ac);color:#2a1700}
 .pi small{font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm{position:relative;z-index:1;max-width:460px;margin:auto;min-height:100%;padding:26px 18px calc(22px + env(safe-area-inset-bottom));display:grid;gap:16px;align-content:center}
+.hm>:not(.orbs){animation:up .6s both}.hm>:nth-child(3){animation-delay:.15s}.hm>:nth-child(4){animation-delay:.25s}.hm>:nth-child(5){animation-delay:.4s}
+.orbs{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.orbs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.38;animation:dft 14s ease-in-out infinite}
+.orbs i:nth-child(1){width:260px;height:260px;background:#5b5bff;top:-60px;right:-60px}
+.orbs i:nth-child(2){width:240px;height:240px;background:#ff8a3d;bottom:-40px;left:-60px;animation-delay:-5s}
+.orbs i:nth-child(3){width:180px;height:180px;background:#3ddc97;top:45%;left:30%;opacity:.16;animation-delay:-9s}
+@keyframes dft{50%{transform:translate(34px,-46px) scale(1.18)}}@keyframes shm{to{background-position:-200% 0}}@keyframes shn{60%,100%{left:130%}}
+.hero{display:grid;justify-items:center;gap:10px;text-align:center}
+.lg{position:relative;width:92px;height:92px;border-radius:30px;display:grid;place-items:center;font-size:44px;cursor:pointer;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 14px 40px #ff8a3d66,inset 0 2px 0 #fff5;animation:fl 3.4s ease-in-out infinite}
+.lg .o{position:absolute;inset:-14px;animation:spin 7s linear infinite}
+.lg .o::after{content:"";position:absolute;top:0;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#fff;box-shadow:0 0 12px var(--ac)}
+.lg .o2{inset:-26px;animation-direction:reverse;animation-duration:11s}.lg .o2::after{background:var(--ok);box-shadow:0 0 12px var(--ok)}
+.ttl{font-size:38px;background:linear-gradient(90deg,#fff,var(--ac),#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shm 5s linear infinite}
+.sub{color:var(--mu);font-size:14px;max-width:330px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stp{display:grid;justify-items:center;gap:4px;padding:10px 4px;border-radius:16px;background:#ffffff0a;border:1px solid #ffffff12;font-size:12px;color:var(--mu);text-align:center;transition:.25s}
+.stp:hover{transform:translateY(-4px);border-color:#ffb93866}.stp b{font-size:22px;font-weight:400}
+.pnl{display:grid;gap:12px;padding:16px;border-radius:26px;background:#171c3b99;backdrop-filter:blur(14px);border:1px solid #ffffff1c;box-shadow:0 20px 50px #0007}
+.lb{font-size:12.5px;color:var(--mu)}
+.pnl input{padding:13px 14px;border-radius:16px;transition:border-color .2s,box-shadow .2s}.pnl input:focus{box-shadow:0 0 0 3px #ffb93833}
+.fld{position:relative}.fld span{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%)}.fld input{padding-inline-start:42px}
+.code{text-align:center;font-size:24px;letter-spacing:8px;font-weight:700;color:var(--ac)}
+.seg{position:relative;display:flex;background:#0006;border-radius:16px;padding:3px}
+.seg::before{content:"";position:absolute;top:3px;bottom:3px;inset-inline-start:3px;width:calc(50% - 3px);border-radius:13px;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 4px 14px #ff8a3d55;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.seg.j::before{transform:translateX(-100%)}
+.tb2{position:relative;flex:1;border:0;background:none;padding:9px 4px;font-size:14px;color:var(--mu);transition:color .25s}
+.seg:not(.j) .tb2:first-child,.seg.j .tb2:last-child{color:#2a1700;font-weight:700}
+.pane{display:grid;gap:10px;animation:up .35s both}.pane[hidden]{display:none}
+.cta{padding:15px;font-size:16px;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#fff7,transparent);transform:skewX(-20deg);animation:shn 3.2s ease-in-out infinite}
+.er{animation:shk .5s}.ft{text-align:center;font-size:12px;color:var(--mu)}
+.sh.mid{align-items:center;padding:20px}
+.dg{max-width:340px;border-radius:28px;animation:pop .45s cubic-bezier(.2,1.3,.4,1) both;padding:22px 18px 18px}
+.dic{position:relative;width:96px;height:106px;margin:0 auto}.dic svg{width:100%}
+.dp{transform-box:fill-box;transform-origin:100% 50%;animation:dop 2.6s ease-in-out infinite}.kn{animation:kn 2.6s ease-in-out infinite}
+@keyframes dop{0%,20%{transform:scaleX(1)}50%,78%{transform:scaleX(.28)}to{transform:scaleX(1)}}
+@keyframes kn{0%,20%{transform:translateX(0)}50%,78%{transform:translateX(34px)}to{transform:translateX(0)}}
+.run{position:absolute;top:44px;left:50%;font-size:30px;opacity:0;animation:rn 2.6s ease-in-out infinite}
+@keyframes rn{0%,45%{opacity:0;transform:translateX(0)}55%{opacity:1}to{opacity:0;transform:translateX(-70px)}}
+.chs{display:flex;gap:6px;justify-content:center}.chs span{font-size:12px;padding:3px 10px;border-radius:12px;background:#ffffff0f;color:var(--mu)}
+.col{display:grid;gap:8px}.bad{border:0;color:#fff;font-weight:700;padding:13px;background:linear-gradient(135deg,#d94560,#a02a40);box-shadow:0 6px 18px #d9456055}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(prefers-reduced-motion:reduce){.dr{stroke-dashoffset:0!important}}
 </style>
@@ -242,16 +284,32 @@ const getM=()=>JSON.parse(L['m'+code]||'null');
 const say=o=>addDoc(collection(db,'rooms',code,'msgs'),{u:uid,n:name,ts:serverTimestamp(),k:'c',...o});
 const go=async f=>{try{await f()}catch(e){console.error(e);home('تعذّر الاتصال بـ Firebase. تحقق من الإعدادات والقواعد.')}};
 
+const DOOR='<svg viewBox="0 0 100 110"><defs><linearGradient id="lg2" x1="0" x2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ff8a3d" stop-opacity=".35"/></linearGradient></defs><rect x="18" y="12" width="64" height="90" rx="7" fill="#0b0f26" stroke="#ff5d73" stroke-width="3"/><rect x="22" y="16" width="56" height="82" fill="url(#lg2)"/><rect class="dp" x="22" y="16" width="56" height="82" rx="3" fill="#3a3f7a"/><circle class="kn" cx="30" cy="58" r="3.5" fill="#ffb938"/></svg><span class="run">🏃</span>';
+const dlg=o=>new Promise(res=>{
+  const e=h('div',{class:'sh mid'}),cl=v=>{e.classList.add('out');setTimeout(()=>e.remove(),250);res(v)},ic=h('div',{class:'dic'});ic.innerHTML=o.ico;
+  e.append(h('div',{class:'card dg'},ic,h('h3',{},o.t),o.chips?h('div',{class:'chs'},...o.chips.map(c=>h('span',{},c))):null,h('p',{class:'mu'},o.p),
+    h('div',{class:'col'},h('button',{class:'bad',onclick:()=>cl(true)},o.ok),h('button',{class:'pri',onclick:()=>cl(false)},o.no))));
+  e.onclick=ev=>ev.target===e&&cl(false);document.body.append(e);S.ask()});
 function home(err){
   un1&&un1();un2&&un2();room=null;
-  const n=h('input',{placeholder:'اسمك',value:name,maxLength:16}),
-    c=h('input',{placeholder:'رمز الغرفة',value:location.hash.slice(1).toUpperCase(),maxLength:5,dir:'ltr'});
-  const ok=()=>{name=n.value.trim();if(!name){toast('اكتب اسمك أولاً');return 0}L.name=name;return 1};
-  A.replaceChildren(h('div',{class:'home'},h('div',{class:'logo'},'🎭'),h('h1',{},'مَن في الصورة؟'),
-    h('p',{class:'mu'},'اختر صورة شخصية أو شيء من ألبوم هاتفك واكتب اسمه ثم ثبّتهما، ليخمّنهما صديقك بأسئلة جوابها نعم أو لا.'),
-    err?h('p',{class:'er'},err):null,n,
-    h('button',{class:'pri',onclick:()=>ok()&&go(create)},'أنشئ غرفة جديدة'),c,
-    h('button',{onclick:()=>ok()&&c.value.trim()&&go(()=>join(c.value))},'ادخل الغرفة')));
+  let jn=!!location.hash.slice(1);
+  const n=h('input',{placeholder:'مثال: صقر',value:name,maxLength:16,enterKeyHint:'go',onkeydown:e=>e.key==='Enter'&&(jn?jb:cb).click()}),
+    c=h('input',{class:'code',placeholder:'•••••',value:location.hash.slice(1).toUpperCase(),maxLength:5,dir:'ltr',autocapitalize:'characters',enterKeyHint:'go',
+      oninput:e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');jb.disabled=e.target.value.length<3},onkeydown:e=>e.key==='Enter'&&jb.click()}),
+    ok=()=>{name=n.value.trim();if(!name){toast('اكتب اسمك أولاً');n.focus();return 0}L.name=name;return 1},
+    cb=h('button',{class:'pri cta',onclick:()=>ok()&&go(create)},'✨ أنشئ غرفة جديدة'),
+    jb=h('button',{class:'pri cta',disabled:c.value.length<3,onclick:()=>ok()&&c.value.trim()&&go(()=>join(c.value))},'🚀 ادخل الغرفة'),
+    p1=h('div',{class:'pane'},h('p',{class:'mu'},'ستحصل على رمز غرفة تشاركه مع صديقك بنقرة واحدة.'),cb),
+    p2=h('div',{class:'pane'},h('label',{class:'lb'},'رمز الغرفة'),c,jb),
+    sg=h('div',{class:'seg'},h('button',{class:'tb2',onclick:()=>tab(0)},'➕ إنشاء غرفة'),h('button',{class:'tb2',onclick:()=>{tab(1);c.focus()}},'🔑 دخول غرفة'))
+    ,tab=j=>{jn=j;sg.classList.toggle('j',!!j);p1.hidden=!!j;p2.hidden=!j},
+    lg=h('div',{class:'lg',onclick:()=>{S.pop();lg.animate([{transform:'rotate(0)'},{transform:'rotate(360deg) scale(1.2)'},{transform:'none'}],{duration:700,easing:'ease-out'});const b=lg.getBoundingClientRect();emit(rad(b.x+b.width/2,b.y+b.height/2,26,3,9,['#ffb938','#ff8a3d','#fff'],.12,50,['c','s']))}},h('i',{class:'o'}),h('i',{class:'o o2'}),'🎭');
+  A.replaceChildren(h('div',{class:'hm'},h('div',{class:'orbs'},h('i'),h('i'),h('i')),
+    h('header',{class:'hero'},lg,h('h1',{class:'ttl'},'مَن في الصورة؟'),h('p',{class:'sub'},'لعبة تخمين لاثنين: ثبّت شخصية سرّية، ثم اكشف شخصية صديقك بأسئلة نعم أو لا.')),
+    h('div',{class:'steps'},[['📸','ثبّت صورة واسمًا'],['❓','اسأل بنعم أو لا'],['🎯','خمّن بـ 3 فرص']].map(([i,t])=>h('div',{class:'stp'},h('b',{},i),h('span',{},t)))),
+    h('div',{class:'pnl'},err?h('div',{class:'er'},'⚠️ '+err):null,h('label',{class:'lb'},'اسمك في اللعبة'),h('div',{class:'fld'},h('span',{},'👤'),n),sg,p1,p2),
+    h('p',{class:'ft'},'🔒 صورتك واسمك يُثبَّتان بتشفير ولا يمكن لأحد التلاعب بهما')));
+  tab(jn);if(!name&&!jn)setTimeout(()=>n.focus(),400);
 }
 async function create(){
   const c=Math.random().toString(36).slice(2,7).toUpperCase();
@@ -280,7 +338,7 @@ async function invite(){
 }
 
 async function leave(){
-  if(!confirm('هل تريد الخروج من الغرفة؟'))return;
+  const o0=room.order.length>1;if(!await dlg({ico:DOOR,t:'مغادرة الغرفة؟',chips:['🔑 '+code,'❓ '+(room.qn||0)+' سؤال'],p:!o0?'أنت وحدك في الغرفة، وستُحذف نهائيًا عند خروجك.':room.st!=='lobby'?'ستنتهي الجولة الحالية وتُصفَّر النتيجة، وسيبقى صديقك بانتظارك.':'سيبقى صديقك في الغرفة ويصله إشعار بمغادرتك.',ok:'🚪 نعم، غادر الغرفة',no:'ابقَ في الغرفة'}))return;
   const c=code,r=rr(),o=room.order.length>1?oid():null,st=room.st;
   un1&&un1();un2&&un2();
   try{
@@ -302,7 +360,7 @@ const guess=async()=>{const t=$('#inp').value.trim();if(!t)return;if(!await shee
 const judge=async ok=>{const by=room.by;if(ok){await say({k:'s',t:'✅ تخمين صحيح'});return end(by)}const n=lv(by)-1;
   await say({k:'s',t:n>0?'❌ تخمين خاطئ — تبقّى لـ '+room.p[by].n+' '+n+(n>1?' فرص':' فرصة'):'❌ تخمين خاطئ — انتهت الفرص',x:n>0?'bad':''});
   await updateDoc(rr(),{['p.'+by+'.l']:Math.max(n,0),wait:false,turn:uid});n<1&&end(uid)};
-const giveup=async()=>{if(!confirm('هل تستسلم؟'))return;await say({k:'s',t:me().n+' استسلم 🏳️'});end(oid())};
+const giveup=async()=>{if(!await dlg({ico:'<div style="font-size:64px;line-height:1.6;animation:fl 2.4s ease-in-out infinite">🏳️</div>',t:'هل تستسلم؟',p:'سيفوز صديقك بهذه الجولة.',ok:'🏳️ نعم، استسلم',no:'أكمل اللعب'}))return;await say({k:'s',t:me().n+' استسلم 🏳️'});end(oid())};
 const again=async()=>{const[a,b]=room.order;pend=null;revSent=0;await updateDoc(rr(),{st:'lobby',wait:false,qn:0,rev:{},turn:a,['p.'+a+'.h']:deleteField(),['p.'+b+'.h']:deleteField(),['p.'+a+'.hn']:deleteField(),['p.'+b+'.hn']:deleteField(),['p.'+a+'.l']:3,['p.'+b+'.l']:3})};
 const pick=async e=>{const f=e.target.files[0];if(!f)return;pend={img:await shrink(f)};S.pop();pan()};
 async function lock(){
